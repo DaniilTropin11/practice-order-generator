@@ -51,11 +51,11 @@ def init_db():
     )''')
     
     # Добавим тестовую группу DEMO-GROUP-01 (если её ещё нет)
-    cur.execute("SELECT id FROM groups WHERE code = '4ЮБ-311-УГ-ДО'")
+    cur.execute("SELECT id FROM groups WHERE code = 'DEMO-GROUP-01'")
     if not cur.fetchone():
         cur.execute('''
         INSERT INTO groups (code, faculty, specialty_code, specialty_name, profile, course, study_form, department)
-        VALUES ('4ЮБ-311-УГ-ДО', 'юридического факультета', '40.03.01', 'Юриспруденция', 'Уголовно-правовая', 4, 'заочной формы обучения (с применением дистанционных образовательных технологий)', 'уголовного права, процесса и криминалистики')
+        VALUES ('DEMO-GROUP-01', 'юридического факультета', '40.03.01', 'Юриспруденция', 'Уголовно-правовая', 4, 'заочной формы обучения (с применением дистанционных образовательных технологий)', 'уголовного права, процесса и криминалистики')
         ''')
         group_id = cur.lastrowid
         
