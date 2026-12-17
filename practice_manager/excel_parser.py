@@ -1,7 +1,9 @@
 import re
 import pandas as pd
+from personnel_config import load_personnel
 
 def parse_memo_excel(file_path: str) -> dict:
+    personnel = load_personnel()
     df = pd.read_excel(file_path, header=None)
 
     # 1. Поиск преамбулы (основного абзаца)
@@ -107,17 +109,17 @@ def parse_memo_excel(file_path: str) -> dict:
     if "торгов" in fac_lower or "технолог" in fac_lower:
         prorector_faculty_title_1 = "Проректор по торгово-технологическому образованию"
         prorector_faculty_title_2 = " - декан торгово-технологического факультета"
-        prorector_faculty_name = "Ю.Ю. Миллер"
+        prorector_faculty_name = personnel['faculty_names']['trade']
         decanat_name = "Деканат торгово-технологического факультета"
     elif "эконом" in fac_lower or "управлен" in fac_lower:
         prorector_faculty_title_1 = "Проректор по экономическому образованию"
         prorector_faculty_title_2 = " - декан факультета экономики и управления"
-        prorector_faculty_name = "О.А. Чистякова"
+        prorector_faculty_name = personnel['faculty_names']['econ']
         decanat_name = "Деканат факультета экономики и управления"
     else:
         prorector_faculty_title_1 = "Проректор по юридическому образованию"
         prorector_faculty_title_2 = " - декан юридического факультета"
-        prorector_faculty_name = "К.В. Давыдов"
+        prorector_faculty_name = personnel['faculty_names']['law']
         decanat_name = "Деканат юридического факультета"
 
     return {
