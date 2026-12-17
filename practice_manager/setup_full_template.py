@@ -30,7 +30,7 @@ for p in doc.paragraphs:
         )
     elif "Основание:" in txt:
         p.text = "Основание: {{ memo_basis }}, договоры с организациями (учреждениями, предприятиями)."
-    elif "Ректор" in txt and "{{ rector_name }}" in txt:
+    elif "Ректор" in txt:
         p.text = "Ректор\t\t\t\t\t\t\t\t\t\t{{ rector_name }}"
     elif "И.о. Проректора по учебной работе" in txt:
         p.text = "И.о. Проректора по учебной работе\t\t\t\t\t\t{{ prorector_edu }}"
