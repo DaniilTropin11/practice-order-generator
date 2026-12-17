@@ -11,6 +11,7 @@ env/
 .coverage
 
 # Local configuration and databases
+practice_manager/personnel.local.json
 .env
 .env.*
 !.env.example
