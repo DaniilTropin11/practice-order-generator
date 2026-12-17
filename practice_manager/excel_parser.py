@@ -66,7 +66,7 @@ def parse_memo_excel(file_path: str) -> dict:
 
     # Группа
     m_grp = re.search(r"группы\s+([0-9а-яА-Яa-zA-Z\-_]+)", preamble)
-    group_code = m_grp.group(1).strip() if m_grp else "3ППБ-51-ДО"
+    group_code = m_grp.group(1).strip() if m_grp else "DEMO-GROUP-01"
 
     # Сроки проведения практики (поддерживает и 1 период, и список через запятую)
     m_dates = re.search(r"группы\s+[0-9а-яА-Яa-zA-Z\-_]+\s+(с\s+\d{2}\.\d{2}\.\d{4}.*?)\s+и\s+назначить", preamble)
