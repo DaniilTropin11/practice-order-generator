@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import shutil
@@ -15,6 +16,9 @@ from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from excel_parser import parse_memo_excel
 from applications_checker import ReconciliationError, build_excel, reconcile, render_report
+from personnel_config import load_personnel
+
+PERSONNEL = load_personnel()
 
 app = FastAPI(title="Генератор приказов СибУПК")
 APPLICATION_REPORTS = {}
@@ -189,7 +193,7 @@ def build_order_docx(template_path: str, output_path: str, data: dict):
             p.paragraph_format.page_break_before = True
             set_paragraph_formatted(
                 p,
-                "Проект вносит: Т.С. Федосова, начальник центра - руководитель отдела практической подготовки и содействия трудоустройству центра карьеры",
+                f"Проект вносит: {PERSONNEL['initiator_name']}, {PERSONNEL['initiator_title']}",
                 size_pt=14
             )
             break
@@ -619,21 +623,21 @@ async def preview_memo(file: UploadFile = File(...)):
                     "faculty": "торгово-технологического факультета",
                     "title1": "Проректор по торгово-технологическому образованию",
                     "title2": " - декан торгово-технологического факультета",
-                    "name": "Ю.Ю. Миллер",
+                    "name": {json.dumps(PERSONNEL['faculty_names']['trade'], ensure_ascii=False)},
                     "decanat": "Деканат торгово-технологического факультета"
                 }},
                 "econ": {{
                     "faculty": "факультета экономики и управления",
                     "title1": "Проректор по экономическому образованию",
                     "title2": " - декан факультета экономики и управления",
-                    "name": "О.А. Чистякова",
+                    "name": {json.dumps(PERSONNEL['faculty_names']['econ'], ensure_ascii=False)},
                     "decanat": "Деканат факультета экономики и управления"
                 }},
                 "law": {{
                     "faculty": "юридического факультета",
                     "title1": "Проректор по юридическому образованию",
                     "title2": " - декан юридического факультета",
-                    "name": "К.В. Давыдов",
+                    "name": {json.dumps(PERSONNEL['faculty_names']['law'], ensure_ascii=False)},
                     "decanat": "Деканат юридического факультета"
                 }}
             }};
@@ -766,9 +770,9 @@ async def preview_memo(file: UploadFile = File(...)):
                         <div class="p-3 mb-3 rounded-3" style="background-color: #FFF5F5; border: 1px solid #FED7D7;">
                             <label class="form-label fw-bold text-danger mb-1">Курирующий проректор-декан (выбор факультета):</label>
                             <select id="faculty_select" class="form-select border-danger fw-semibold" onchange="onFacultySelectChange()">
-                                <option value="trade" {"selected" if selected_key == "trade" else ""}>Торгово-технологический факультет (Ю.Ю. Миллер)</option>
-                                <option value="econ" {"selected" if selected_key == "econ" else ""}>Факультет экономики и управления (О.А. Чистякова)</option>
-                                <option value="law" {"selected" if selected_key == "law" else ""}>Юридический факультет (К.В. Давыдов)</option>
+                                <option value="trade" {"selected" if selected_key == "trade" else ""}>Торгово-технологический факультет ({PERSONNEL['faculty_names']['trade']})</option>
+                                <option value="econ" {"selected" if selected_key == "econ" else ""}>Факультет экономики и управления ({PERSONNEL['faculty_names']['econ']})</option>
+                                <option value="law" {"selected" if selected_key == "law" else ""}>Юридический факультет ({PERSONNEL['faculty_names']['law']})</option>
                             </select>
                         </div>
 
@@ -787,11 +791,11 @@ async def preview_memo(file: UploadFile = File(...)):
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label class="form-label small text-muted">Ректор</label>
-                                <input class="form-control form-control-sm" type="text" name="rector_name" value="В.И. Бакайтис">
+                                <input class="form-control form-control-sm" type="text" name="rector_name" value="{PERSONNEL['rector_name']}">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small text-muted">Проректор по молодёжной политике</label>
-                                <input class="form-control form-control-sm" type="text" name="prorector_youth" value="Е.А. Вовк">
+                                <input class="form-control form-control-sm" type="text" name="prorector_youth" value="{PERSONNEL['prorector_youth_name']}">
                             </div>
                         </div>
                     </div>
