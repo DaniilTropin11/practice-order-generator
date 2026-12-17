@@ -36,7 +36,7 @@ for p in doc.paragraphs:
         p.text = "И.о. Проректора по учебной работе\t\t\t\t\t\t{{ prorector_edu }}"
     elif "Проректор по молодежной политике" in txt:
         p.text = "Проректор по молодежной политике\t\t\t\t\t{{ prorector_youth }}"
-    elif "- декан юридического факультета" in txt or "К.В. Давыдов" in txt:
+    elif "- декан юридического факультета" in txt:
         p.text = " - {{ decan_title }}\t\t\t                               {{ decan_name }}"
     elif "Деканат юридического факультета" in txt:
         p.text = "Деканат ({{ faculty }})\t"
