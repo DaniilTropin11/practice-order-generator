@@ -2,7 +2,7 @@ import os
 import docx
 
 # Берем исходный файл приказа
-src = "4ЮБ-311УГ-ДО.docx"
+src = "templates/order_template.docx"
 if not os.path.exists(src):
     src = "order_template.docx"
 
