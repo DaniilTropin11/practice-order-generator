@@ -50,7 +50,7 @@ def init_db():
         FOREIGN KEY(group_id) REFERENCES groups(id)
     )''')
     
-    # Добавим тестовую группу 4ЮБ-311-УГ-ДО (если её ещё нет)
+    # Добавим тестовую группу DEMO-GROUP-01 (если её ещё нет)
     cur.execute("SELECT id FROM groups WHERE code = '4ЮБ-311-УГ-ДО'")
     if not cur.fetchone():
         cur.execute('''
@@ -67,9 +67,9 @@ def init_db():
         
         # Добавим тестовых студентов
         test_students = [
-            ("АБРАМУК Анастасия Сергеевна", "ЮБ-З-13-23-001"),
-            ("АВДЕЕВА Виктория Викторовна", "ЮБ-З-20-23-009"),
-            ("АВДЮКОВА Марина Алексеевна", "ЮБ-З-09-23-050")
+            ("Тестовый Студент Один", "DEMO-0001"),
+            ("Тестовый Студент Два", "DEMO-0002"),
+            ("Тестовый Студент Три", "DEMO-0003")
         ]
         for name, rbook in test_students:
             cur.execute("INSERT INTO students (group_id, full_name, record_book) VALUES (?, ?, ?)", (group_id, name, rbook))
