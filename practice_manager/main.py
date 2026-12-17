@@ -891,7 +891,7 @@ def generate_final_order(
 
     out_file = os.path.join("generated", f"Приказ_{group_code}.docx")
 
-    template_file = "4ЮБ-311УГ-ДО.docx"
+    template_file = "templates/order_template.docx"
     if not os.path.exists(template_file):
         template_file = "templates/order_template.docx"
 
